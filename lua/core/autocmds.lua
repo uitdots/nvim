@@ -66,7 +66,7 @@ autocmd("BufRead", {
 
 autocmd("TextYankPost", {
 	callback = function()
-		require("vim.hl").on_yank({ timeout = 200 })
+		vim.hl.hl_op({ timeout = 200 })
 	end,
 	group = general,
 	desc = "Highlight when yanking",
