@@ -4,9 +4,7 @@ return {
 	event = "InsertEnter",
 	---@module 'filemention'
 	---@type filemention.Config
-	opts = {
-		filetypes = {},
-	},
+	opts = nil,
 	specs = {
 		{
 			"saghen/blink.cmp",
