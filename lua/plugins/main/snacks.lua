@@ -12,6 +12,7 @@ local exclude_find = {
 	".idea/",
 	".next/",
 	".nx/workspace-data/",
+	".terraform/",
 	".venv/",
 	".vs/",
 	"__pycache__/",
