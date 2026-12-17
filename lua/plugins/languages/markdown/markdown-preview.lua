@@ -4,6 +4,19 @@ local g = vim.g
 ---@type LazySpec
 return {
 	"sammaji/markdown-preview.nvim",
+	ft = ft,
+	opts = {
+		disable_sync_scroll = 0,
+		refresh_slow = 1,
+		auto_close = 0,
+		open_to_the_world = 1,
+		preview_options = {
+			hide_yaml_meta = 0,
+			uml = {
+				imageFormat = "svg",
+			},
+		},
+	},
 	keys = {
 		{
 			"<leader>wp",
@@ -34,18 +47,4 @@ return {
 			silent = true,
 		},
 	},
-	build = ":call mkdp#util#install()",
-	ft = ft,
-	enabled = true,
-	init = function()
-		g.mkdp_refresh_slow = 1
-		g.mkdp_auto_close = false
-		g.mkdp_open_to_the_world = 1 -- Open for other to access
-		g.mkdp_preview_options = {
-			hide_yaml_meta = 0,
-			uml = {
-				imageFormat = "svg",
-			},
-		}
-	end,
 }
