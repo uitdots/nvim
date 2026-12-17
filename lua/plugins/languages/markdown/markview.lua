@@ -18,7 +18,6 @@ return {
 	---@param opts markview.config?
 	---@return markview.config
 	opts = function(_, opts)
-		local markview = require("markview")
 		---@type markview.config
 		local _opts = {
 			preview = {
