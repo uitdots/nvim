@@ -6,11 +6,11 @@ return {
 	"sammaji/markdown-preview.nvim",
 	ft = ft,
 	opts = {
-		disable_sync_scroll = 0,
 		refresh_slow = 1,
 		auto_close = 0,
 		open_to_the_world = 1,
 		preview_options = {
+			disable_sync_scroll = 1,
 			hide_yaml_meta = 0,
 			uml = {
 				imageFormat = "svg",
