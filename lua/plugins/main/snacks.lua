@@ -23,6 +23,8 @@ local exclude_find = {
 	"dist/",
 	"node_modules/",
 	"obj/",
+	"vendor/",
+	"vendors/",
 }
 
 ---@type nil|true

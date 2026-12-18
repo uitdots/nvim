@@ -30,7 +30,8 @@ dev-utils/*/data/
 composer.lock
 node_modules/
 package-lock.json
-vendor
+vendor/
+vendors/
 yarn.lock
 
 .terraform/
