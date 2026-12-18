@@ -428,13 +428,6 @@ return {
 			desc = "Snacks | Find Log",
 		},
 		{
-			"<leader>gl",
-			function()
-				Snacks.picker.git_log_line()
-			end,
-			desc = "Snacks | Find Log Line",
-		},
-		{
 			"<leader>g<C-s>",
 			function()
 				Snacks.picker.git_status()
@@ -449,11 +442,18 @@ return {
 			desc = "Snacks | Find Diff",
 		},
 		{
-			"<leader>gL",
+			"<leader>gl",
 			function()
 				Snacks.picker.git_log_file()
 			end,
 			desc = "Snacks | Find Log File",
+		},
+		{
+			"<leader>gL",
+			function()
+				Snacks.picker.git_log_line()
+			end,
+			desc = "Snacks | Find Log Line",
 		},
 
 		-- Options
