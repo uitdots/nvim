@@ -3,7 +3,7 @@ return {
 	"yorickpeterse/nvim-window",
 	keys = {
 		{
-			"<C-w><C-j>",
+			"<C-w><C-p>",
 			function()
 				require("nvim-window").pick()
 			end,
