@@ -228,6 +228,22 @@ return {
 			desc = "Snacks | Find Files",
 		},
 		{
+			"<leader><leader>",
+			function()
+				extend_exclude()
+				Snacks.picker.files({
+					hidden = true,
+					ignored = true,
+					exclude = exclude_find,
+					pattern = function(picker)
+						return picker:word()
+					end,
+				})
+			end,
+			desc = "Snacks | Find Files (Selection)",
+			mode = "v",
+		},
+		{
 			"<leader>fa",
 			function()
 				Snacks.picker.files({
