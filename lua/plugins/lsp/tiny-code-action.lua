@@ -19,14 +19,15 @@ return {
 		})
 
 		autocmd("User", {
-			pattern = "TinyCodeActionWindowEnterMain",
+			pattern = { "TinyCodeActionWindowEnterMain", "TinyCodeActionWindowEnterPreview" },
 			callback = function(args)
-				---@type markview.state.buf
-				local state = {
-					enable = true,
-					hybrid_mode = false,
-				}
-				require("markview").render(args.buf, state)
+				local ok, render_markdown = pcall(require, "render-markdown")
+				if ok then
+					render_markdown.render({
+						buf = args.buf,
+						force = true,
+					})
+				end
 			end,
 		})
 	end,
@@ -45,7 +46,7 @@ return {
 	},
 	dependencies = {
 		{
-			"OXY2DEV/markview.nvim",
+			"MeanderingProgrammer/render-markdown.nvim",
 			optional = true,
 		},
 	},

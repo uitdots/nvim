@@ -4,5 +4,9 @@ return {
 	version = "*",
 	---@module 'obsidian'
 	---@type obsidian.config
-	opts = nil,
+	opts = {
+		ui = {
+			enable = false,
+		},
+	},
 }

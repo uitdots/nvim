@@ -166,7 +166,7 @@ return {
 		"nvim-lua/plenary.nvim",
 		"nvim-treesitter/nvim-treesitter",
 		{
-			"OXY2DEV/markview.nvim",
+			"MeanderingProgrammer/render-markdown.nvim",
 			optional = true,
 		},
 		{
@@ -180,25 +180,9 @@ return {
 	},
 	specs = {
 		{
-			"OXY2DEV/markview.nvim",
+			"MeanderingProgrammer/render-markdown.nvim",
 			optional = true,
-			---@module 'markview'
-			---@param opts? markview.config
-			opts = function(_, opts)
-				opts = opts or {}
-				opts.preview = opts.preview or {}
-				opts.preview.ignore_buftypes = opts.preview.ignore_buftypes or {}
-
-				autocmd("FileType", {
-					pattern = "codecompanion",
-					callback = function(args)
-						local markview_cmd = require("markview.commands")
-						markview_cmd.enable(args.buf)
-						markview_cmd.hybridEnable(args.buf)
-					end,
-				})
-				return opts
-			end,
+			ft = { "codecompanion", "codecompanion_chat_input" },
 		},
 		{
 			"HakonHarnes/img-clip.nvim",
