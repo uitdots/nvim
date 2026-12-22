@@ -157,3 +157,40 @@ map("n", "<leader>ux", function()
 		cmd("!chmod +x " .. filename)
 	end)
 end, { desc = "Utils | Add Executable Permission", silent = true })
+
+-- AI
+
+vim.keymap.set("n", "<leader>ap", function()
+	local path = vim.fn.expand("%:.")
+	vim.fn.setreg("+", path)
+	vim.notify(path, vim.log.levels.INFO, {
+		title = "AI | Copy Relative Path",
+		id = "ai_copy_relative_path",
+		icon = "",
+	})
+end, { desc = "AI | Copy Relative Path", silent = true })
+
+vim.keymap.set("n", "<leader>al", function()
+	local line_ref = vim.fn.expand("%:.") .. ":" .. vim.fn.line(".")
+	vim.fn.setreg("+", line_ref)
+	vim.notify(line_ref, vim.log.levels.INFO, {
+		title = "AI | Copy Line Ref",
+		id = "ai_copy_line_ref",
+		icon = "",
+	})
+end, { desc = "AI | Copy Line Ref", silent = true })
+
+vim.keymap.set("x", "<leader>al", function()
+	local a, b = vim.fn.line("v"), vim.fn.line(".")
+	if a > b then
+		a, b = b, a
+	end
+	local range = a == b and tostring(a) or (a .. "-" .. b)
+	vim.fn.setreg("+", vim.fn.expand("%:.") .. ":" .. range)
+	vim.notify(vim.fn.expand("%:.") .. ":" .. range, vim.log.levels.INFO, {
+		title = "AI | Copy Line Range",
+		id = "ai_copy_line_range",
+		icon = "",
+	})
+	vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>", true, false, true), "nx", false)
+end, { desc = "AI | Copy Line Range", silent = true })

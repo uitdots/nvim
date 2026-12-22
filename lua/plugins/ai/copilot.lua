@@ -102,7 +102,7 @@ return {
 			silent = true,
 		},
 		{
-			"<leader>ap",
+			"<leader>a<C-p>",
 			"<cmd>Copilot panel<cr>",
 			desc = "Copilot | Toggle Panel",
 			silent = true,
