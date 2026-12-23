@@ -9,40 +9,34 @@ local general = augroup("General", {})
 
 local indent_opts = Prefs.options.indent
 
-for chars, fts in pairs(indent_opts.space) do
-	autocmd("FileType", {
-		desc = string.format("Space %s", chars),
-		pattern = fts,
-		group = general,
-		callback = function(args)
-			local buf = args.buf
-			---@diagnostic disable-next-line: assign-type-mismatch
-			bo[buf].tabstop = tonumber(chars)
-			---@diagnostic disable-next-line: assign-type-mismatch
-			bo[buf].shiftwidth = tonumber(chars)
-			bo[buf].expandtab = true
-		end,
-	})
-end
-
-for chars, fts in pairs(indent_opts.tab) do
-	autocmd("FileType", {
-		desc = string.format("Tab %s", chars),
-		pattern = fts,
-		group = general,
-		callback = function(args)
-			local buf = args.buf
-			---@diagnostic disable-next-line: assign-type-mismatch
-			bo[buf].tabstop = tonumber(chars)
-			---@diagnostic disable-next-line: assign-type-mismatch
-			bo[buf].shiftwidth = tonumber(chars)
-			bo[buf].expandtab = false
-			vim.opt_local.listchars = {
-				tab = "  ",
-				lead = "·",
-			}
-		end,
-	})
+for _, style in ipairs({ "space", "tab" }) do
+	for chars, fts in pairs(indent_opts[style]) do
+		---@cast chars number
+		autocmd("FileType", {
+			desc = string.format("%s %s", style, chars),
+			pattern = fts,
+			group = general,
+			callback = function(args)
+				local buf = args.buf
+				local ec = type(vim.b[buf].editorconfig) == "table" and vim.b[buf].editorconfig or {}
+				if not ec.tab_width and (not ec.indent_size or ec.indent_size == "tab") then
+					bo[buf].tabstop = chars
+				end
+				if not ec.indent_size and ec.indent_style ~= "tab" then
+					bo[buf].shiftwidth = chars
+				end
+				if not ec.indent_style then
+					bo[buf].expandtab = style == "space"
+				end
+				if style == "tab" and not bo[buf].expandtab then
+					vim.opt_local.listchars = {
+						tab = "  ",
+						lead = "·",
+					}
+				end
+			end,
+		})
+	end
 end
 
 local exclude_last_cur_pos_fts = {
