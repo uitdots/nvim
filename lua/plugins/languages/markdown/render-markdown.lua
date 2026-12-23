@@ -31,6 +31,15 @@ return {
 				enabled = true,
 			},
 		},
+		anti_conceal = {
+			enabled = true,
+			disabled_modes = { "n", "v" },
+		},
+		win_options = {
+			concealcursor = {
+				rendered = "nv",
+			},
+		},
 	},
 	keys = {
 		{
