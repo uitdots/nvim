@@ -3,6 +3,21 @@ return {
 	filetypes = {
 		"yaml",
 	},
+	before_init = function(_, config)
+		---@type table
+		---@diagnostic disable-next-line: undefined-field
+		local schemas = config.settings.yaml.schemas
+		local patterns = schemas.kubernetes
+		if type(patterns) == "string" then
+			patterns = { patterns }
+		elseif type(patterns) ~= "table" then
+			patterns = {}
+		end
+		if not vim.list_contains(patterns, "kubectl-edit-*.yaml") then
+			table.insert(patterns, "kubectl-edit-*.yaml")
+		end
+		schemas.kubernetes = patterns
+	end,
 	root_dir = function(bufnr, on_dir)
 		-- local fname = vim.api.nvim_buf_get_name(bufnr)
 		-- if fname:match(".*compose.*%.ya?ml") then
@@ -25,24 +40,16 @@ return {
 				enable = false,
 				url = "",
 			},
-			schemas = vim.tbl_extend(
-				"force",
-				require("schemastore").yaml.schemas({
-					extra = {
-						{
-							fileMatch = ".github/actions/*",
-							description = "GitHub Actions - actions",
-							name = "GitHub Actions - actions",
-							url = "https://www.schemastore.org/github-action.json",
-						},
+			schemas = require("schemastore").yaml.schemas({
+				extra = {
+					{
+						fileMatch = ".github/actions/*",
+						description = "GitHub Actions - actions",
+						name = "GitHub Actions - actions",
+						url = "https://www.schemastore.org/github-action.json",
 					},
-				}),
-				{
-					kubernetes = {
-						"kubectl-edit-*.yaml",
-					},
-				}
-			),
+				},
+			}),
 			kubernetesCRDStore = {
 				enable = true,
 				url = "https://schemas.fluxoperator.dev/catalog",
