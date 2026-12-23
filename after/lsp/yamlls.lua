@@ -25,16 +25,28 @@ return {
 				enable = false,
 				url = "",
 			},
-			schemas = require("schemastore").yaml.schemas({
-				extra = {
-					{
-						fileMatch = ".github/actions/*",
-						description = "GitHub Actions - actions",
-						name = "GitHub Actions - actions",
-						url = "https://www.schemastore.org/github-action.json",
+			schemas = vim.tbl_extend(
+				"force",
+				require("schemastore").yaml.schemas({
+					extra = {
+						{
+							fileMatch = ".github/actions/*",
+							description = "GitHub Actions - actions",
+							name = "GitHub Actions - actions",
+							url = "https://www.schemastore.org/github-action.json",
+						},
 					},
-				},
-			}),
+				}),
+				{
+					kubernetes = {
+						"kubectl-edit-*.yaml",
+					},
+				}
+			),
+			kubernetesCRDStore = {
+				enable = true,
+				url = "https://schemas.fluxoperator.dev/catalog",
+			},
 		},
 		redhat = {
 			telemetry = {
