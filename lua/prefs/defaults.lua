@@ -77,6 +77,9 @@ local M = {
 		indent = {
 			default = 2,
 			space = {
+				[2] = {
+					"java",
+				},
 				[4] = {
 					"bzl",
 					"c",
@@ -84,7 +87,6 @@ local M = {
 					"cs",
 					"groovy",
 					"hyprland",
-					"java",
 					"jenkins",
 					"just",
 					"kotlin",
