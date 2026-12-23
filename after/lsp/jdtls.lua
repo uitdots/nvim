@@ -120,10 +120,18 @@ local get_runtimes = function()
 					end
 				end
 			else
-				vim.notify("Unable to parse mise Java versions: " .. tostring(installations), vim.log.levels.WARN)
+				vim.notify("Unable to parse mise Java versions: " .. tostring(installations), vim.log.levels.WARN, {
+					title = "JDTLS",
+					id = "jdtls_mise_version",
+					icon = "",
+				})
 			end
 		else
-			vim.notify("Unable to list mise Java versions: " .. result.stderr, vim.log.levels.WARN)
+			vim.notify("Unable to list mise Java versions: " .. result.stderr, vim.log.levels.WARN, {
+				title = "JDTLS",
+				id = "jdtls_mise_version",
+				icon = "",
+			})
 		end
 	end
 
