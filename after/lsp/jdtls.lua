@@ -102,24 +102,28 @@ local get_runtimes = function()
 		-- TODO: Windows later, please contribute :P
 	end
 
-	-- Scan mise installations last (will override system JDKs)
-	local mise_java_dir = home .. "/.local/share/mise/installs/java"
-	local scan = vim.uv.fs_scandir(mise_java_dir)
-	if scan then
-		while true do
-			local name, type = vim.uv.fs_scandir_next(scan)
-			if not name then
-				break
-			end
-
-			-- Only process actual directories, skip symlinks and special files
-			if type == "directory" then
-				local full_path = mise_java_dir .. "/" .. name
-				local stat = vim.uv.fs_stat(full_path)
-				if stat and stat.type == "directory" then
-					add_runtime(full_path)
+	if vim.fn.executable("mise") == 1 then
+		local result = vim.system({ "mise", "ls", "java", "--json" }, { text = true }):wait()
+		if result.code == 0 then
+			local ok, installations = pcall(vim.json.decode, result.stdout)
+			if ok then
+				local active_versions = {}
+				for _, java in ipairs(installations) do
+					local version = tonumber(java.version:match("^(%d+)"))
+					if java.installed and version and is_valid_jdk(java.install_path) then
+						if java.active or not active_versions[version] then
+							version_map[version] = java.install_path
+						end
+						if java.active then
+							active_versions[version] = true
+						end
+					end
 				end
+			else
+				vim.notify("Unable to parse mise Java versions: " .. tostring(installations), vim.log.levels.WARN)
 			end
+		else
+			vim.notify("Unable to list mise Java versions: " .. result.stderr, vim.log.levels.WARN)
 		end
 	end
 
