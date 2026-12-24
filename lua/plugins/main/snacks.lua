@@ -295,6 +295,13 @@ return {
 		{
 			"<leader>fg",
 			function()
+				Snacks.picker.git_status()
+			end,
+			desc = "Snacks | Git Status",
+		},
+		{
+			"<leader>fG",
+			function()
 				Snacks.picker.git_files()
 			end,
 			desc = "Snacks | Git Files",
