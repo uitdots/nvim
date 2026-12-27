@@ -103,5 +103,9 @@ o.spelloptions = "camel"
 -- Replace builtin grep with ripgrep
 if is_executable("rg") then
 	local rgignore = string.format("%s/.config/ripgrep/.rgignore", home)
-	o.grepprg = "rg --vimgrep --no-heading --smart-case --ignore-file " .. (vim.fn.filereadable(rgignore) == 1 and rgignore or vim.fn.stdpath("config") .. "/.config/ripgrep/ignore")
+	if vim.fn.filereadable(rgignore) ~= 1 then
+		rgignore = vim.fn.stdpath("config") .. "/.config/ripgrep/ignore"
+	end
+	vim.g.rg_ignore_file = rgignore
+	o.grepprg = "rg --vimgrep --no-heading --smart-case --ignore-file " .. rgignore
 end

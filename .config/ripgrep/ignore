@@ -1,3 +1,4 @@
+# Keep in sync with lua/configs/ripgrep.lua
 # vim:ft=gitignore
 # Weird LaTeX files
 *.aux
@@ -27,13 +28,17 @@ _build/
 _volumes/
 dev-utils/*/data/
 
-composer.lock
-node_modules/
-package-lock.json
+# Lock files
+*.lock
 pnpm-lock.yaml
+package-lock.json
+npm-shrinkwrap.json
+bun.lockb
+go.sum
+
+node_modules/
 vendor/
 vendors/
-yarn.lock
 
 .terraform/
 

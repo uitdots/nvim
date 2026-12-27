@@ -2,30 +2,26 @@ local map = vim.keymap.set
 local autocmd = vim.api.nvim_create_autocmd
 local exclude_lsps = require("configs.lsp.autocmds").exclude_lsps
 
-local exclude_find = {
+local rgignore = vim.g.rg_ignore_file or vim.fn.stdpath("config") .. "/.config/ripgrep/ignore"
+local rg_args = vim.fn.filereadable(rgignore) == 1 and { "--ignore-file", rgignore } or {}
+local grep_word_args = vim.list_extend({ "--word-regexp" }, rg_args)
+
+local exclude_grep = require("configs.ripgrep")
+
+local exclude_find = vim.list_extend({
 	".dart_tool/",
 	".direnv/",
 	".egg-info/",
-	".git/",
 	".gradle/",
 	".husky/_/",
-	".idea/",
-	".next/",
 	".nx/workspace-data/",
-	".terraform/",
-	".venv/",
 	".vs/",
 	"__pycache__/",
 	"bin/",
-	"build/",
 	"cache/",
 	"debug/",
-	"dist/",
-	"node_modules/",
 	"obj/",
-	"vendor/",
-	"vendors/",
-}
+}, exclude_grep)
 
 ---@type nil|true
 local extend_exclude_already
@@ -124,6 +120,10 @@ return {
 		},
 		picker = {
 			enabled = true,
+			sources = {
+				grep = { args = rg_args, exclude = exclude_grep },
+				grep_word = { args = grep_word_args, exclude = exclude_grep },
+			},
 			layout = {
 				layout = {
 					backdrop = false,
